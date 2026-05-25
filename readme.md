@@ -77,12 +77,13 @@ No se requiere instalación ni dependencias externas.
 - `mercado.js` no contiene lógica activa actualmente.
 - `htmltest.html` es una variante visual del mismo sistema.
 
-## Posibles mejoras futuras
-- Conectar el sistema a una base de datos o backend.
-- Añadir validaciones más avanzadas.
-- Mejorar la interfaz con animaciones y filtros.
-- Agregar autenticación de usuarios.
-- Crear una versión mobile más optimizada.
+## Capturas
+<img width="1898" height="909" alt="image" src="https://github.com/user-attachments/assets/6cd5b43f-e662-45fa-8301-0e31144b5f56" />
+<img width="1897" height="918" alt="image" src="https://github.com/user-attachments/assets/158888da-9f4f-4a92-814a-d2dcbbb79de4" />
+<img width="1645" height="463" alt="image" src="https://github.com/user-attachments/assets/6e6418fd-07e4-4e07-93c9-597266e0dbf1" />
+<img width="1618" height="744" alt="image" src="https://github.com/user-attachments/assets/0aa5464c-1b2d-40ca-8794-bbfb31da94db" />
+<img width="1897" height="708" alt="image" src="https://github.com/user-attachments/assets/92e2f402-dd6a-46f0-8d83-a352d1886af4" />
+<img width="1636" height="770" alt="image" src="https://github.com/user-attachments/assets/b1a1d3a0-61c1-453a-b6cb-e051985053fb" />
 
 ## Créditos
 Proyecto desarrollado para una práctica de JavaScript y manejo de DOM.
