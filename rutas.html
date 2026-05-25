@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Rutas | Rutas Seguras Kids
+    </title>
+    <link
+    rel="stylesheet"
+    href="style.css">
+    <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com">
+    <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+    crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+</head>
+
+<body>
+    <header class="header">
+        <div class="logo">
+            <h1>
+                Rutas Seguras Kids
+            </h1>
+            <p>
+                Sistema de Rutas Escolares
+            </p>
+        </div>
+        <nav class="nav">
+            <ul>
+                <li>
+                    <a href="index.html">
+                        Inicio
+                    </a>
+                </li>
+                <li>
+                    <a href="#crearEstudiante">
+                        Registrar Estudiantes
+                    </a>
+                </li>
+                <li>
+                    <a href="#crearRuta">
+                        Crear Ruta
+                    </a>
+                </li>
+                <li>
+                    <a href="#estudiantes">
+                        Ver Estudiantes
+                    </a>
+                </li>
+                <li>
+                    <a href="#rutas">
+                        Ver Rutas
+                    </a>
+                </li>
+                <li>
+                    <a href="#clima">
+                        Clima
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h2>
+                Gestión Inteligente
+                de Rutas Escolares
+            </h2>
+            <p>
+                Organiza rutas, asigna estudiantes
+                y administra buses escolares de forma
+                rápida, moderna y segura.
+            </p>
+            <div class="hero-buttons">
+                <a
+                class="btn primary"
+                href="#crearEstudiante">
+                    Registrar Estudiantes
+                </a>
+                <a
+                class="btn secondary"
+                href="#crearRuta">
+                    Crear Ruta
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://thumbs.dreamstime.com/b/fondo-viaje-en-autob%C3%BAs-interior-del-el-sal%C3%B3n-con-gente-llena-sol-de-luz-al-atardecer-140991197.jpg" alt="pasajeros">
+        </div>
+    </section>
+
+    <main>
+        <!-- FORMULARIO ESTUDIANTE -->
+        <section
+        class="form-section card"
+        id="crearEstudiante">
+            <h2>
+                Registrar Estudiante
+            </h2>
+            <p class="subtitle">
+                Agrega estudiantes disponibles
+                para las rutas escolares.
+            </p>
+            <form id="formularioEstudiante">
+                <input
+                type="text"
+                id="nombreEstudiante"
+                placeholder="Nombre del estudiante"
+                required>
+                <input
+                type="text"
+                id="gradoEstudiante"
+                placeholder="Grado del estudiante"
+                required>
+               
+                <button
+                type="submit"
+                class="btn-crear">
+                    Agregar Estudiante
+                </button>
+            </form>
+        </section>
+        <!-- FORMULARIO RUTAS -->
+        <section
+        class="form-section card"
+        id="crearRuta">
+
+            <h2>
+                Crear Ruta Escolar
+            </h2>
+
+            <p class="subtitle">
+
+                Complete la información
+                de la nueva ruta.
+
+            </p>
+
+            <form id="formularioRuta">
+                <input
+                type="text"
+                id="nombreRuta"
+                placeholder="Nombre de la ruta"
+                required>
+                <input
+                type="text"
+                id="conductor"
+                placeholder="Nombre del conductor"
+                required>
+                <input
+                type="text"
+                id="ciudad"
+                placeholder="Ciudad"
+                required>
+                <input
+                type="time"
+                id="hora"
+                required>
+
+                <select id="selectEstudiantes">
+                    <option value="">
+                        Seleccionar estudiante
+                    </option>
+                </select>
+
+                <input
+                type="text"
+                id="imagen"
+                placeholder="URL de imagen del bus">
+
+                <button
+                type="submit"
+                class="btn-crear">
+                    Agregar Ruta
+                </button>
+            </form>
+        </section>
+        <!-- INFO -->
+        <section class="info-grid">
+            <article class="info-card">
+                <h3>
+                    API del Clima
+                </h3>
+                <p>
+                    Integración con OpenWeather.
+                </p>
+            </article>
+        </section>
+        <!-- CLIMA -->
+        <section
+        class="clima-section"
+        id="clima">
+            <div class="clima-card card">
+                <h2>
+                    Clima de Operación
+                </h2>
+                <p>
+                    Información climática
+                    de la primera ruta registrada.
+                </p>
+                <div id="climaInfo">
+
+                    <p class="placeholder">
+                        Esperando datos...
+                    </p>
+                </div>
+            </div>
+        </section>
+        <!-- ESTUDIANTES -->
+        <section
+        class="estudiantes-section"
+        id="estudiantes">
+            <div class="titulo-estudiantes">
+                <h2>
+                    Estudiantes Registrados
+                </h2>
+                <p>
+                    Administra estudiantes,
+                    edita información y elimina
+                    registros.
+                </p>
+
+            </div>
+            <section
+            id="contenedorEstudiantes"
+            class="students-grid">
+            </section>
+        </section>
+        <!-- RUTAS -->
+        <section
+        class="rutas-section"
+        id="rutas">
+            <div class="titulo-rutas">
+                <h2>
+                    Rutas Registradas
+                </h2>
+                <p>
+                    Administración de buses
+                    y estudiantes.
+                </p>
+            </div>
+            <section
+            id="contenedorRutas"
+            class="routes-grid">
+            </section>
+        </section>
+    </main>
+    <!-- TEMPLATE ESTUDIANTE -->
+    <template id="templateEstudiante">
+        <article class="student-card">
+            <h3 class="student-name">
+                Nombre
+            </h3>
+            <p class="student-grade">
+                Grado
+            </p>
+            <div class="student-buttons">
+                <button class="editar-estudiante">
+                    Editar
+                </button>
+                <button class="eliminar-estudiante-card">
+                    Eliminar
+                </button>
+            </div>
+        </article>
+    </template>
+    <footer>
+        <p>
+            © 2026 Rutas Seguras Kids |
+            Sistema de Gestión de
+            Rutas Escolares
+        </p>
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
