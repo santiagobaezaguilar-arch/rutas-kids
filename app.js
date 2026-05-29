@@ -48,6 +48,9 @@ document.getElementById("nombreEstudiante");
 const gradoEstudiante =
 document.getElementById("gradoEstudiante");
 
+const selectRutas =
+document.getElementById("selectRutas");
+
 /*
 ------------------------------------
 CONTENEDORES
@@ -62,6 +65,9 @@ document.getElementById("contenedorEstudiantes");
 
 const climaInfo =
 document.getElementById("contenedorClima");
+
+const filtroRutas =
+document.getElementById("filtroRutas");
 
 /*
 ------------------------------------
@@ -491,7 +497,9 @@ class RouteCard extends HTMLElement{
 
             guardarRutas();
 
-            renderRutas();
+            renderRutas(
+                filtroRutas ? filtroRutas.value : ""
+            );
 
             mostrarClima();
         };
@@ -558,7 +566,9 @@ class RouteCard extends HTMLElement{
 
                 guardarRutas();
 
-                renderRutas();
+                renderRutas(
+                    filtroRutas ? filtroRutas.value : ""
+                );
 
                 mostrarClima();
             }
@@ -590,12 +600,17 @@ class RouteCard extends HTMLElement{
                 rutas[index]
                 .estudiantes
                 .push(
-                    estudiantes[seleccion]
+                    {
+                        nombre: estudiantes[seleccion].nombre,
+                        grado: estudiantes[seleccion].grado
+                    }
                 );
 
                 guardarRutas();
 
-                renderRutas();
+                renderRutas(
+                    filtroRutas ? filtroRutas.value : ""
+                );
             }
         };
     }
@@ -638,6 +653,105 @@ function renderSelectEstudiantes(){
         );
     });
 }
+/*
+select ruta
+*/
+
+function renderSelectRutas(){
+
+    selectRutas.innerHTML = `
+        <option value="">
+            Seleccionar ruta
+        </option>
+    `;
+
+    rutas.forEach(
+    (ruta, index)=>{
+
+        const option =
+        document.createElement("option");
+
+        option.value =
+        index;
+
+        option.textContent =
+        `${ruta.nombre}
+        - ${ruta.conductor}`;
+
+        selectRutas.appendChild(
+            option
+        );
+    });
+}
+
+function filtrarRutas(termino){
+
+    const texto =
+    termino.trim().toLowerCase();
+
+    if(texto === ""){
+
+        return rutas.map((ruta, index)=>(
+            { ruta, index }
+        ));
+    }
+
+    return rutas
+    .map((ruta, index)=>(
+        { ruta, index }
+    ))
+    .filter(({ruta})=>
+        ruta.nombre
+        .toLowerCase()
+        .includes(texto) ||
+        ruta.conductor
+        .toLowerCase()
+        .includes(texto) ||
+        ruta.ciudad
+        .toLowerCase()
+        .includes(texto)
+    );
+}
+
+function renderRutas(filtro = ""){
+
+    contenedorRutas.innerHTML = "";
+
+    const rutasFiltradas =
+    filtrarRutas(filtro);
+
+    if(rutasFiltradas.length === 0){
+
+        contenedorRutas.innerHTML =
+        `<p class="no-results">
+            No se encontraron rutas.
+        </p>`;
+
+        return;
+    }
+
+    rutasFiltradas.forEach(
+    ({ruta, index})=>{
+
+        const card =
+        document.createElement(
+            "route-card"
+        );
+
+        card.setAttribute(
+            "ruta",
+            JSON.stringify(ruta)
+        );
+
+        card.setAttribute(
+            "index",
+            index
+        );
+
+        contenedorRutas
+        .appendChild(card);
+    });
+}
 
 /*
 ------------------------------------
@@ -661,6 +775,7 @@ formularioEstudiante.addEventListener(
         !validarTexto(
             gradoEstudiante.value
         )
+
     ){
 
         alert(
@@ -670,24 +785,57 @@ formularioEstudiante.addEventListener(
         return;
     }
 
+    const rutaSeleccionada =
+    selectRutas.value !== "" ?
+    rutas[Number(selectRutas.value)] :
+    null;
+
     const nuevoEstudiante = {
 
         nombre:
         nombreEstudiante.value,
 
         grado:
-        gradoEstudiante.value
+        gradoEstudiante.value,
+
+        ruta:
+        rutaSeleccionada ?
+        rutaSeleccionada.nombre :
+        ""
     };
 
     estudiantes.push(
         nuevoEstudiante
     );
 
+    if(rutaSeleccionada){
+
+        rutaSeleccionada.estudiantes =
+        rutaSeleccionada.estudiantes || [];
+
+        rutaSeleccionada.estudiantes.push({
+            nombre: nuevoEstudiante.nombre,
+            grado: nuevoEstudiante.grado
+        });
+
+        guardarRutas();
+    }
+
     guardarEstudiantes();
 
-    renderEstudiantes();
+    renderEstudiantes(
+        filtroRutas ? filtroRutas.value : ""
+    );
 
     renderSelectEstudiantes();
+
+    renderSelectRutas();
+
+    renderRutas(
+        filtroRutas ? filtroRutas.value : ""
+    );
+
+    mostrarClima();
 
     formularioEstudiante.reset();
 
@@ -696,6 +844,20 @@ formularioEstudiante.addEventListener(
         nuevoEstudiante
     );
 });
+
+let rutasEstudiantes = [];
+
+    if(
+        selectRutas.value !== ""
+    ){
+
+        rutasEstudiantes.push(
+
+            rutas[
+                selectRutas.value
+            ]
+        );
+    }
 
 /*
 ------------------------------------
@@ -787,7 +949,9 @@ async (e)=>{
 
     guardarRutas();
 
-    renderRutas();
+    renderRutas(
+        filtroRutas.value
+    );
 
     mostrarClima();
 
@@ -805,12 +969,37 @@ RENDER ESTUDIANTES
 ------------------------------------
 */
 
-function renderEstudiantes(){
+function filtrarEstudiantes(termino){
+
+    const texto =
+    termino.trim().toLowerCase();
+
+    if(texto === ""){
+
+        return estudiantes;
+    }
+
+    return estudiantes.filter(
+    (estudiante)=>{
+
+        return estudiante.ruta
+        .toLowerCase()
+        .includes(texto) ||
+        estudiante.nombre
+        .toLowerCase()
+        .includes(texto);
+    });
+}
+
+function renderEstudiantes(filtro = ""){
 
     contenedorEstudiantes.innerHTML =
     "";
 
-    estudiantes.forEach(
+    const estudiantesFiltrados =
+    filtrarEstudiantes(filtro);
+
+    estudiantesFiltrados.forEach(
     (estudiante, index)=>{
 
         const clone =
@@ -826,8 +1015,14 @@ function renderEstudiantes(){
         clone.querySelector(
             ".student-grade"
         ).textContent =
-        `Grado:
-        ${estudiante.grado}`;
+        `Grado: ${estudiante.grado}`;
+
+        clone.querySelector(
+            ".student-route"
+        ).textContent =
+        estudiante.ruta ?
+        `Ruta: ${estudiante.ruta}` :
+        "Ruta: Sin asignar";
 
         const botonEditar =
         clone.querySelector(
@@ -847,40 +1042,6 @@ function renderEstudiantes(){
 
         contenedorEstudiantes
         .appendChild(clone);
-    });
-}
-
-/*
-------------------------------------
-RENDER RUTAS
-------------------------------------
-*/
-
-function renderRutas(){
-
-    contenedorRutas.innerHTML =
-    "";
-
-    rutas.forEach(
-    (ruta, index)=>{
-
-        const card =
-        document.createElement(
-            "route-card"
-        );
-
-        card.setAttribute(
-            "ruta",
-            JSON.stringify(ruta)
-        );
-
-        card.setAttribute(
-            "index",
-            index
-        );
-
-        contenedorRutas
-        .appendChild(card);
     });
 }
 
@@ -934,9 +1095,14 @@ contenedorEstudiantes.addEventListener(
         guardarEstudiantes();
         guardarRutas();
 
-        renderEstudiantes();
+        renderEstudiantes(
+            filtroRutas ? filtroRutas.value : ""
+        );
         renderSelectEstudiantes();
-        renderRutas();
+        renderSelectRutas();
+        renderRutas(
+            filtroRutas ? filtroRutas.value : ""
+        );
 
         mostrarClima();
     }
@@ -982,11 +1148,16 @@ contenedorEstudiantes.addEventListener(
 
             guardarEstudiantes();
 
-            renderEstudiantes();
-
+            renderEstudiantes(
+                filtroRutas ? filtroRutas.value : ""
+            );
             renderSelectEstudiantes();
 
-            renderRutas();
+            renderSelectRutas();
+
+            renderRutas(
+                filtroRutas.value
+            );
 
             mostrarClima();
         }
@@ -998,8 +1169,27 @@ contenedorEstudiantes.addEventListener(
 INICIAR
 ------------------------------------
 */
+if(filtroRutas){
 
+    filtroRutas.addEventListener(
+        "input",
+        (e)=>{
+            renderRutas(
+                e.target.value
+            );
+            renderEstudiantes(
+                e.target.value
+            );
+        }
+    );
+}
+
+renderSelectRutas();
 renderSelectEstudiantes();
-renderEstudiantes();
-renderRutas();
+renderEstudiantes(
+    filtroRutas ? filtroRutas.value : ""
+);
+renderRutas(
+    filtroRutas ? filtroRutas.value : ""
+);
 mostrarClima();

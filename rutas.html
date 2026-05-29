@@ -125,7 +125,11 @@
                 id="gradoEstudiante"
                 placeholder="Grado del estudiante"
                 required>
-               
+               <select id="selectRutas">
+                    <option value="">
+                        Seleccionar ruta
+                    </option>
+                </select>
                 <button
                 type="submit"
                 class="btn-crear">
@@ -234,11 +238,14 @@
                 </p>
 
             </div>
-            <section
+            
+        </section>
+
+        <section
             id="contenedorEstudiantes"
             class="students-grid">
             </section>
-        </section>
+
         <!-- RUTAS -->
         <section
         class="rutas-section"
@@ -251,6 +258,12 @@
                     Administración de buses
                     y estudiantes.
                 </p>
+            </div>
+            <div class="filtro-container">
+                <input 
+                type="text" 
+                id="filtroRutas" 
+                placeholder="Buscar por ruta en estudiantes y rutas">
             </div>
             <section
             id="contenedorRutas"
@@ -267,6 +280,10 @@
             <p class="student-grade">
                 Grado
             </p>
+            <p class="student-route">
+                Ruta asignada
+            </p>
+
             <div class="student-buttons">
                 <button class="editar-estudiante">
                     Editar
